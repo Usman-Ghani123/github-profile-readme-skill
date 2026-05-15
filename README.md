@@ -6,7 +6,18 @@ A Claude.ai Skill that generates a fully customized GitHub Profile `README.md` �
 
 ## ✨ What it Does
 
-Generates a fully customized GitHub Profile `README.md` by asking for your details — socials, tech stack, bio, quotes, and GitHub stats. Just install the skill, say "Create my GitHub profile README" and get a production-ready file instantly.
+Once installed, you can simply tell Claude:
+
+> *"Create my GitHub profile README"*
+
+Claude will ask for your:
+- Name, title, and bio
+- Social links
+- Tech stack
+- Motto and/or quote preferences
+- GitHub username for stats cards
+
+And output a complete, ready-to-use `README.md` file.
 
 ---
 
@@ -19,15 +30,29 @@ Generates a fully customized GitHub Profile `README.md` by asking for your detai
 3. Click **Upload Skill** and select the downloaded `.skill` file
 4. Done! ✅
 
+#### ✅ Verify Installation
+To confirm the skill was added successfully:
+- **Claude.ai (Web)** → Go to **Settings → Skills** — you should see `github-profile-readme` listed there
+- **Claude Desktop** → Go to **Settings → Skills** — same as above
+
+If you see it listed, you're good to go!
+
 Now just start a new chat and say *"Create my GitHub profile README"*
 
 ### Option B — Claude Code
-
+ 
+1. Clone the repo:
 ```bash
 git clone https://github.com/YOUR_USERNAME/github-profile-readme-skill
 ```
-
-Point Claude Code to the `github-profile-readme/` folder and it will pick up the skill automatically.
+2. Open your terminal and navigate to the repo folder:
+```bash
+cd github-profile-readme-skill
+```
+3. Run Claude Code from inside the repo — it will automatically detect and load the skill:
+```bash
+claude
+```
 
 ---
 
