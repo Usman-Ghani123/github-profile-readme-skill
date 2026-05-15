@@ -157,10 +157,11 @@ Key ones:
 
 ### Tech Stack Badges
 
-Group into rows of max 9 badges per `<p align="center">` block. Suggested grouping:
-- Row 1: Languages & core tools (JS, TS, Python, Node.js, etc.)
-- Row 2: Testing & QA tools (Playwright, Cypress, etc.)
-- Row 3: AI & DevOps tools (Copilot, Claude Code, Docker, etc.)
+Group into rows of **max 5 badges** per `<p align="center">` block to avoid overflow on GitHub. Suggested grouping:
+- Row 1: Languages (JS, TS, Python, etc.)
+- Row 2: Core tools (Node.js, NPM, GitHub, GIT, MongoDB, etc.)
+- Row 3: Testing & QA tools (Playwright, Cypress, etc.)
+- Row 4: AI & DevOps tools (Copilot, Claude Code, Docker, etc.)
 
 Badge pattern (no link wrapper):
 ```
