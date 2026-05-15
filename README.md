@@ -26,7 +26,7 @@ And output a complete, ready-to-use `README.md` file.
 ### Option A — Claude.ai (No coding required)
 
 1. Download **[github-profile-readme.skill](./github-profile-readme.skill)**
-2. Go to [Claude Skills Page]([https://claude.ai](https://claude.ai/customize/skills))
+2. Go to [Claude Skills Page](https://claude.ai/customize/skills)
 3. Click **Upload Skill** and select the downloaded `.skill` file
 4. Done! ✅
 
