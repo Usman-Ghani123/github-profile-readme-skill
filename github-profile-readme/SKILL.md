@@ -32,17 +32,29 @@ Before generating, collect the following from the user. Some are required, other
 
 ⚠️ ALWAYS ask the user about ALL of the following sections before generating, even if they did not mention them. These are features the user may want — never assume yes or no. If the user's initial prompt is missing any of these, ask before proceeding.
 
+⛔ GENERATION BLOCKER — Do NOT generate the README until ALL of the following are resolved:
+- If motto is yes → motto text AND attribution must be collected
+- If quote is yes → style (A/B/C/D) must be explicitly selected by user. If A or C → quote text AND attribution must be collected
+- If languages card is yes → layout must be explicitly selected by user
+- If any stats card is yes → theme must be explicitly selected by user
+- Never proceed with missing information — always ask again if something is skipped
+
 **Motto**
 - Include motto? (yes/no)
-- If yes: their motto text + attribution (character, source)
+- ⚠️ REQUIRED FOLLOW-UP — If yes, you MUST collect before generating:
+  - Motto text (exact wording)
+  - Attribution (character name, show/book/source)
+  - DO NOT default or invent either — wait for user input
 
 **Quote of the Month**
 - Include quote section? (yes/no)
-- If yes, which style:
-  - `A` — Custom quote with animated typing SVG (user provides text + attribution)
+- ⚠️ REQUIRED FOLLOW-UP — If yes, you MUST ask the user to pick a style before generating:
+  - `A` — Custom animated SVG (user provides quote text + attribution)
   - `B` — Random auto-updating GitHub quote card (no text needed)
   - `C` — Both A and B
   - `D` — Skip entirely
+  - If style A or C: also collect the quote text and attribution
+  - DO NOT default to any option — wait for explicit user selection
 
 **Socials**
 - Which platforms? (LinkedIn, NPM, VS Code Marketplace, Glama.ai, Medium, Instagram, Twitter/X, GitHub, YouTube, Dev.to, etc.)
@@ -55,8 +67,9 @@ Before generating, collect the following from the user. Some are required, other
 - Include stats card? (yes/no)
 - Include streak card? (yes/no)
 - Include most used languages card? (yes/no)
-  - If yes, preferred layout: `compact`, `normal`, `donut`, `donut-vertical`, `pie`
-- Preferred theme: `tokyonight` (default), `radical`, `merko`, `gruvbox`, `dark`, `highcontrast`
+  - ⚠️ REQUIRED FOLLOW-UP — If yes, ask preferred layout: `compact`, `normal`, `donut`, `donut-vertical`, `pie`
+  - DO NOT default to compact without asking
+- ⚠️ REQUIRED: Preferred theme — `tokyonight`, `radical`, `merko`, `gruvbox`, `dark`, `highcontrast` (no default — ask every time)
 
 **Profile Views Counter**
 - Include profile views counter? (yes/no)
@@ -159,10 +172,11 @@ Key ones:
 
 ### Tech Stack Badges
 
-Group into rows of max 9 badges per `<p align="center">` block. Suggested grouping:
-- Row 1: Languages & core tools (JS, TS, Python, Node.js, etc.)
-- Row 2: Testing & QA tools (Playwright, Cypress, etc.)
-- Row 3: AI & DevOps tools (Copilot, Claude Code, Docker, etc.)
+Group into rows of **max 5 badges** per `<p align="center">` block to avoid overflow on GitHub. Suggested grouping:
+- Row 1: Languages (JS, TS, Python, etc.)
+- Row 2: Core tools (Node.js, NPM, GitHub, GIT, MongoDB, etc.)
+- Row 3: Testing & QA tools (Playwright, Cypress, etc.)
+- Row 4: AI & DevOps tools (Copilot, Claude Code, Docker, etc.)
 
 Badge pattern (no link wrapper):
 ```
@@ -170,6 +184,29 @@ https://img.shields.io/badge/LABEL-COLOR.svg?style=for-the-badge&logo=LOGO&logoC
 ```
 
 See `references/badges.md` for tech stack badge references.
+
+### Handling Unknown Tools
+
+If a tool is not in `references/badges.md` and Claude is not confident about its official logo name or color:
+
+1. **Do NOT guess** — a wrong logo name renders a broken icon
+2. **Flag the user** with this message:
+
+> ⚠️ I don't have reliable badge info for **[TOOL NAME]**. To get it right, could you provide:
+> - **Official hex color** (check the tool's branding page)
+> - **Logo name** from [simpleicons.org](https://simpleicons.org) — search for the tool there and copy the exact name shown
+>
+> If it's not on Simple Icons, I'll generate a clean text-only badge with your chosen color instead.
+
+3. If the user **cannot find it on Simple Icons**, generate a text-only badge (no logo):
+```
+https://img.shields.io/badge/TOOL_NAME-COLOR.svg?style=for-the-badge&logoColor=white
+```
+
+4. If the user **provides the logo name and color**, generate the full badge:
+```
+https://img.shields.io/badge/TOOL_NAME-COLOR.svg?style=for-the-badge&logo=LOGO_NAME&logoColor=white
+```
 
 ### GitHub Stats Cards
 
