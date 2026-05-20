@@ -20,7 +20,7 @@ A GitHub profile README is a special `README.md` in a repository named after the
 
 ## Input Collection
 
-Before generating, collect the following from the user. Some are required, others optional based on preferences.
+Before generating, collect the following from the user. Some are required, others are features the user must always be asked about — do NOT skip asking or assume defaults.
 
 ### Required
 - **GitHub username** — for stats card URLs
@@ -28,7 +28,9 @@ Before generating, collect the following from the user. Some are required, other
 - **Title/Role** — e.g. `Senior Software Engineer | SDET | AI Enthusiast`
 - **Bio paragraph** — 1-2 sentences about what they do and what they're currently exploring
 
-### Optional Sections (ask which they want)
+### Always Ask Before Generating
+
+⚠️ ALWAYS ask the user about ALL of the following sections before generating, even if they did not mention them. These are features the user may want — never assume yes or no. If the user's initial prompt is missing any of these, ask before proceeding.
 
 **Motto**
 - Include motto? (yes/no)
@@ -157,11 +159,10 @@ Key ones:
 
 ### Tech Stack Badges
 
-Group into rows of **max 5 badges** per `<p align="center">` block to avoid overflow on GitHub. Suggested grouping:
-- Row 1: Languages (JS, TS, Python, etc.)
-- Row 2: Core tools (Node.js, NPM, GitHub, GIT, MongoDB, etc.)
-- Row 3: Testing & QA tools (Playwright, Cypress, etc.)
-- Row 4: AI & DevOps tools (Copilot, Claude Code, Docker, etc.)
+Group into rows of max 9 badges per `<p align="center">` block. Suggested grouping:
+- Row 1: Languages & core tools (JS, TS, Python, Node.js, etc.)
+- Row 2: Testing & QA tools (Playwright, Cypress, etc.)
+- Row 3: AI & DevOps tools (Copilot, Claude Code, Docker, etc.)
 
 Badge pattern (no link wrapper):
 ```
@@ -169,29 +170,6 @@ https://img.shields.io/badge/LABEL-COLOR.svg?style=for-the-badge&logo=LOGO&logoC
 ```
 
 See `references/badges.md` for tech stack badge references.
-
-### Handling Unknown Tools
-
-If a tool is not in `references/badges.md` and Claude is not confident about its official logo name or color:
-
-1. **Do NOT guess** — a wrong logo name renders a broken icon
-2. **Flag the user** with this message:
-
-> ⚠️ I don't have reliable badge info for **[TOOL NAME]**. To get it right, could you provide:
-> - **Official hex color** (check the tool's branding page)
-> - **Logo name** from [simpleicons.org](https://simpleicons.org) — search for the tool there and copy the exact name shown
->
-> If it's not on Simple Icons, I'll generate a clean text-only badge with your chosen color instead.
-
-3. If the user **cannot find it on Simple Icons**, generate a text-only badge (no logo):
-```
-https://img.shields.io/badge/TOOL_NAME-COLOR.svg?style=for-the-badge&logoColor=white
-```
-
-4. If the user **provides the logo name and color**, generate the full badge:
-```
-https://img.shields.io/badge/TOOL_NAME-COLOR.svg?style=for-the-badge&logo=LOGO_NAME&logoColor=white
-```
 
 ### GitHub Stats Cards
 
